@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Diagnostic Centre Report</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #215a28;
+      --primary-deep: #153d1d;
+      --primary-soft: #edf7ee;
+      --primary-tint: #f6fbf6;
+      --surface: #ffffff;
+      --surface-muted: #f7fbf7;
+      --surface-accent: #f1f7f1;
+      --border: #d6e6d7;
+      --border-strong: #bfd8c1;
+      --text: #1f2a1f;
+      --text-muted: #5e6b5f;
+      --shadow: 0 18px 44px rgba(23, 63, 29, 0.1);
+      --shadow-lg: 0 28px 72px rgba(24, 72, 31, 0.16);
+      --shadow-card: 0 14px 32px rgba(24, 61, 30, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(46, 125, 50, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(46, 125, 50, 0.08), transparent 22%),
+        linear-gradient(180deg, #f6fbf7 0%, #ebf5ec 38%, #f9fcf9 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 32px 18px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 72%);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .report-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 252, 248, 0.84));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(214, 230, 215, 0.92);
+      border-radius: 30px;
+      box-shadow: var(--shadow-lg);
+      outline: 1px solid rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+
+    .header {
+      display: grid;
+      position: relative;
+      overflow: hidden;
+      grid-template-columns: 140px 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: 42px 40px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(238, 248, 239, 0.98) 52%, rgba(220, 240, 222, 0.98) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header::before,
+    .header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 125, 50, 0.16), rgba(46, 125, 50, 0));
+      pointer-events: none;
+    }
+
+    .header::before {
+      width: 260px;
+      height: 260px;
+      top: -120px;
+      right: -40px;
+    }
+
+    .header::after {
+      width: 180px;
+      height: 180px;
+      bottom: -90px;
+      left: -30px;
+      opacity: 0.75;
+    }
+
+    .header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-box {
+      width: 118px;
+      height: 118px;
+      border-radius: 28px;
+      border: 1.5px dashed rgba(46, 125, 50, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(229, 243, 230, 0.9));
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+      padding: 16px;
+      letter-spacing: 0.08em;
+      line-height: 1.45;
+      box-shadow: 0 16px 30px rgba(46, 125, 50, 0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    .title-block h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      color: var(--primary-dark);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .title-block p {
+      color: #566656;
+      font-size: 1.04rem;
+      max-width: 620px;
+    }
+
+    .title-meta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--primary-dark);
+      border: 1px solid rgba(46, 125, 50, 0.2);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 22px rgba(46, 125, 50, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .content {
+      padding: 36px;
+      display: grid;
+      gap: 30px;
+    }
+
+    .section-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 251, 247, 0.96));
+      border: 1px solid rgba(191, 216, 193, 0.78);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, #78bf6f 55%, rgba(120, 191, 111, 0) 100%);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(191, 216, 193, 0.65);
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      color: var(--primary-dark);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 8px 12px;
+      background: rgba(46, 125, 50, 0.07);
+      border-radius: 999px;
+      border: 1px solid rgba(46, 125, 50, 0.12);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-item {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-accent) 100%);
+      border: 1px solid rgba(191, 216, 193, 0.8);
+      border-radius: 22px;
+      padding: 20px 18px 18px 20px;
+      min-height: 116px;
+      box-shadow: 0 12px 24px rgba(46, 125, 50, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-item::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--primary) 0%, #94d38d 100%);
+    }
+
+    .info-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(46, 125, 50, 0.1);
+      border-color: rgba(46, 125, 50, 0.28);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.79rem;
+      color: #667167;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .info-item span {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .info-item:nth-child(1),
+    .info-item:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    .info-item:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(46, 125, 50, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: var(--surface);
+      font-size: 0.98rem;
+    }
+
+    thead {
+      background: linear-gradient(135deg, var(--primary) 0%, #56a95b 100%);
+      color: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) {
+      background: linear-gradient(180deg, #fbfefb 0%, #f6faf6 100%);
+    }
+
+    tbody tr:hover {
+      background: #eef8ef;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--primary-deep);
+    }
+
+    tbody td:nth-child(2) {
+      font-weight: 700;
+    }
+
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .metric {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbf7 100%);
+      border: 1px solid rgba(191, 216, 193, 0.8);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 22px rgba(46, 125, 50, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--primary) 0%, #8acb82 100%);
+    }
+
+    .metric:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(46, 125, 50, 0.08);
+    }
+
+    .metric strong {
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .metric span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 8px 12px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-align: right;
+      background: rgba(46, 125, 50, 0.09);
+      border: 1px solid rgba(46, 125, 50, 0.12);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .serology-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .widal-box {
+      border: 1px solid rgba(191, 216, 193, 0.8);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: linear-gradient(180deg, #f9fcf9 0%, #f3f8f3 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .widal-box h3 {
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .widal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .widal-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(191, 216, 193, 0.74);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: 0 8px 18px rgba(46, 125, 50, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .widal-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(46, 125, 50, 0.08);
+    }
+
+    .widal-item strong {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .widal-item span {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery figure {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 20px;
+      aspect-ratio: 4 / 3;
+      min-height: 180px;
+      box-shadow: 0 18px 34px rgba(18, 50, 21, 0.14);
+      background:
+        linear-gradient(160deg, rgba(46, 125, 50, 0.08), rgba(46, 125, 50, 0.18)),
+        #dceedd;
+      border: 1px solid rgba(46, 125, 50, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 20, 9, 0) 25%, rgba(8, 35, 14, 0.42) 100%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: saturate(0.96) contrast(1.02);
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .gallery figure:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 44px rgba(18, 50, 21, 0.18);
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.08) contrast(1.03);
+    }
+
+    .gallery figcaption {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 22px rgba(18, 50, 21, 0.12);
+    }
+
+    .footer {
+      display: grid;
+      position: relative;
+      overflow: hidden;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 24px;
+      padding: 28px 34px 34px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #f5fbf5 0%, #eef7ef 60%, #e5f2e6 100%);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(46, 125, 50, 0.45), transparent);
+    }
+
+    .footer h3 {
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
+
+    .footer p,
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .footer-contact {
+      display: grid;
+      gap: 12px;
+    }
+
+    .signature-box {
+      justify-self: end;
+      width: min(260px, 100%);
+      min-height: 150px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 250, 244, 0.98));
+      border: 1px dashed rgba(46, 125, 50, 0.44);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      text-align: center;
+      box-shadow: 0 16px 32px rgba(46, 125, 50, 0.08);
+    }
+
+    .signature-box p {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .signature-line {
+      margin-top: 44px;
+      border-top: 2px solid rgba(46, 125, 50, 0.4);
+      padding-top: 10px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .info-item,
+      .info-item:nth-child(1),
+      .info-item:nth-child(2),
+      .info-item:nth-child(n + 3) {
+        grid-column: span 1;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .header,
+      .content,
+      .footer {
+        padding: 22px;
+      }
+
+      .header,
+      .subgrid,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-box,
+      .signature-box {
+        justify-self: start;
+      }
+
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .report-shell {
+        border-radius: 22px;
+      }
+
+      .header,
+      .content,
+      .footer,
+      .section-card {
+        padding: 18px;
+      }
+
+      .gallery,
+      .info-grid,
+      .widal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .title-meta {
+        gap: 8px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .report-shell {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+      }
+
+      .gallery figure:hover img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="header">
+      <div class="logo-box">LOGO<br>PLACEHOLDER</div>
+      <div class="title-block">
+        <h1>Global Diagnostic Centre Report</h1>
+        <p>Patient Medical Report</p>
+        <div class="title-meta">
+          <span class="tag">Comprehensive Diagnostic Summary</span>
+          <span class="tag">Green Theme Medical Layout</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <section class="section-card">
+        <div class="section-title">
+          <h2>Patient Information</h2>
+          <span>Registered diagnostic details</span>
+        </div>
+        <div class="info-grid">
+          <article class="info-item">
+            <strong>Patient Name</strong>
+            <span>Mr. Sathyam Kumar</span>
+          </article>
+          <article class="info-item">
+            <strong>Age / Gender</strong>
+            <span>23 Years / Male</span>
+          </article>
+          <article class="info-item">
+            <strong>Registration No</strong>
+            <span>320900</span>
+          </article>
+          <article class="info-item">
+            <strong>Ref By</strong>
+            <span>Dr. SK Azeem Garu</span>
+          </article>
+          <article class="info-item">
+            <strong>Registered On</strong>
+            <span>14/04/2026</span>
+          </article>
+          <article class="info-item">
+            <strong>Sample Type</strong>
+            <span>Serum / WB-EDTA</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>Hematology</h2>
+          <span>Complete blood profile</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Result</th>
+                <th>Unit</th>
+                <th>Normal Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hemoglobin</td>
+                <td>14.7</td>
+                <td>gm/dl</td>
+                <td>12-16</td>
+              </tr>
+              <tr>
+                <td>Total WBC Count</td>
+                <td>6000</td>
+                <td>cells/cumm</td>
+                <td>4000-11000</td>
+              </tr>
+              <tr>
+                <td>Neutrophils</td>
+                <td>50</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Lymphocytes</td>
+                <td>40</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Eosinophils</td>
+                <td>3</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Monocytes</td>
+                <td>7</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Basophils</td>
+                <td>0</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>RBC</td>
+                <td>3.09</td>
+                <td>million/cumm</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>PCV</td>
+                <td>39</td>
+                <td>%</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>MCV</td>
+                <td>89</td>
+                <td>fL</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>MCH</td>
+                <td>27</td>
+                <td>pg</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>MCHC</td>
+                <td>30</td>
+                <td>pg</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Platelet Count</td>
+                <td>1.30</td>
+                <td>lakhs/cumm</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>ESR</td>
+                <td>30</td>
+                <td>mm/hr</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="subgrid">
+        <section class="section-card">
+          <div class="section-title">
+            <h2>Biochemistry</h2>
+            <span>Key chemistry markers</span>
+          </div>
+          <div class="metric-list">
+            <div class="metric">
+              <strong>Random Blood Sugar</strong>
+              <span>106 mg/dl</span>
+            </div>
+            <div class="metric">
+              <strong>Serum Creatinine</strong>
+              <span>0.6 mg/dl</span>
+            </div>
+            <div class="metric">
+              <strong>Bilirubin Total</strong>
+              <span>0.8 mg/dl</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-title">
+            <h2>Serology</h2>
+            <span>Infection screening data</span>
+          </div>
+          <div class="serology-panel">
+            <div class="metric">
+              <strong>CRP</strong>
+              <span>11.2 mg/L</span>
+            </div>
+            <div class="widal-box">
+              <h3>Widal Test Values</h3>
+              <div class="widal-grid">
+                <div class="widal-item">
+                  <strong>O Antigen</strong>
+                  <span>1:80</span>
+                </div>
+                <div class="widal-item">
+                  <strong>H Antigen</strong>
+                  <span>1:80</span>
+                </div>
+                <div class="widal-item">
+                  <strong>AH Antigen</strong>
+                  <span>1:20</span>
+                </div>
+                <div class="widal-item">
+                  <strong>BH Antigen</strong>
+                  <span>1:20</span>
+                </div>
+              </div>
+            </div>
+            <div class="metric">
+              <strong>MP Card</strong>
+              <span>Negative</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="section-card">
+        <div class="section-title">
+          <h2>Image Gallery</h2>
+          <span>Responsive report visuals</span>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="images/1.jpeg" alt="Diagnostic report image 1" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+            <figcaption>Report Image 01</figcaption>
+          </figure>
+          <figure>
+            <img src="images/2.jpeg" alt="Diagnostic report image 2" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+            <figcaption>Report Image 02</figcaption>
+          </figure>
+          <figure>
+            <img src="images/3.jpeg" alt="Diagnostic report image 3" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+            <figcaption>Report Image 03</figcaption>
+          </figure>
+          <figure>
+            <img src="images/4.jpeg" alt="Diagnostic report image 4" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+            <figcaption>Report Image 04</figcaption>
+          </figure>
+          <figure>
+            <img src="images/5.jpeg" alt="Diagnostic report image 5" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+            <figcaption>Report Image 05</figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-contact">
+        <div>
+          <h3>Global Diagnostic Centre</h3>
+          <p>Guntur, Andhra Pradesh</p>
+        </div>
+        <p>Phone: +91 98765 43210, +91 90123 45678</p>
+        <p>Email: support@globaldiagnosticcentre.com</p>
+      </div>
+      <div class="signature-box">
+        <p>Doctor Signature Placeholder</p>
+        <div class="signature-line">Authorized Doctor</div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
