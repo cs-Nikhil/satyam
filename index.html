@@ -325,6 +325,47 @@
       font-weight: 700;
     }
 
+    td.unit-cell {
+      white-space: nowrap;
+      color: #304230;
+    }
+
+    td.range-cell {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    td.range-cell small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #6a786b;
+      line-height: 1.4;
+    }
+
+    td.high,
+    td.low {
+      position: relative;
+      font-weight: 800;
+    }
+
+    td.high {
+      color: #b3261e;
+      background: linear-gradient(180deg, rgba(255, 235, 238, 0.9), rgba(255, 246, 246, 0.96));
+      box-shadow: inset 4px 0 0 #e53935;
+    }
+
+    td.low {
+      color: #1565c0;
+      background: linear-gradient(180deg, rgba(232, 242, 254, 0.92), rgba(245, 249, 255, 0.98));
+      box-shadow: inset 4px 0 0 #1e88e5;
+    }
+
+    td.text-result {
+      font-weight: 700;
+    }
+
     .subgrid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -446,6 +487,19 @@
       gap: 18px;
     }
 
+    .gallery-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 20px;
+      cursor: zoom-in;
+    }
+
+    .gallery-link:focus-visible {
+      outline: 3px solid rgba(46, 125, 50, 0.45);
+      outline-offset: 4px;
+    }
+
     .gallery figure {
       position: relative;
       isolation: isolate;
@@ -503,6 +557,95 @@
       text-align: center;
       backdrop-filter: blur(8px);
       box-shadow: 0 12px 22px rgba(18, 50, 21, 0.12);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(12, 28, 15, 0.82);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 999;
+    }
+
+    .lightbox:target {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      z-index: 1;
+      width: min(920px, 100%);
+      max-height: calc(100vh - 56px);
+      padding: 22px 22px 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(206, 231, 209, 0.45);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 250, 244, 0.96));
+      box-shadow: 0 30px 70px rgba(4, 17, 6, 0.34);
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+
+    .lightbox:target .lightbox-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #ffffff;
+      background: rgba(33, 90, 40, 0.92);
+      box-shadow: 0 10px 24px rgba(21, 61, 29, 0.22);
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible {
+      background: rgba(21, 61, 29, 0.98);
+    }
+
+    .lightbox-image {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at top left, rgba(46, 125, 50, 0.12), transparent 30%),
+        linear-gradient(180deg, #f4fbf5 0%, #e8f3e9 100%);
+      border: 1px solid rgba(191, 216, 193, 0.72);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--primary-deep);
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .footer {
@@ -657,6 +800,35 @@
       .title-meta {
         gap: 8px;
       }
+
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-dialog {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        padding: 14px 14px 16px;
+        border-radius: 22px;
+      }
+
+      .lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+      }
+
+      .lightbox-image {
+        max-height: 64vh;
+        border-radius: 16px;
+      }
+
+      .lightbox-caption {
+        margin-top: 12px;
+        font-size: 0.92rem;
+      }
     }
 
     @media print {
@@ -744,86 +916,86 @@
               <tr>
                 <td>Hemoglobin</td>
                 <td>14.7</td>
-                <td>gm/dl</td>
-                <td>12-16</td>
+                <td class="unit-cell">gm/dl</td>
+                <td class="range-cell">13&ndash;17 gm/dl</td>
               </tr>
               <tr>
                 <td>Total WBC Count</td>
                 <td>6000</td>
-                <td>cells/cumm</td>
-                <td>4000-11000</td>
+                <td class="unit-cell">cells/cumm</td>
+                <td class="range-cell">4000&ndash;11000 cells/cumm</td>
               </tr>
               <tr>
                 <td>Neutrophils</td>
                 <td>50</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">40&ndash;65%</td>
               </tr>
               <tr>
                 <td>Lymphocytes</td>
                 <td>40</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">20&ndash;40%</td>
               </tr>
               <tr>
                 <td>Eosinophils</td>
                 <td>3</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">1&ndash;6%</td>
               </tr>
               <tr>
                 <td>Monocytes</td>
                 <td>7</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">2&ndash;10%</td>
               </tr>
               <tr>
                 <td>Basophils</td>
                 <td>0</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">0&ndash;1%</td>
               </tr>
               <tr>
                 <td>RBC</td>
-                <td>3.09</td>
-                <td>million/cumm</td>
-                <td>-</td>
+                <td class="low">3.09</td>
+                <td class="unit-cell">million/cumm</td>
+                <td class="range-cell">4.5&ndash;6.0 million/cumm</td>
               </tr>
               <tr>
                 <td>PCV</td>
-                <td>39</td>
-                <td>%</td>
-                <td>-</td>
+                <td class="low">39</td>
+                <td class="unit-cell">%</td>
+                <td class="range-cell">42&ndash;52%</td>
               </tr>
               <tr>
                 <td>MCV</td>
                 <td>89</td>
-                <td>fL</td>
-                <td>-</td>
+                <td class="unit-cell">fL</td>
+                <td class="range-cell">76&ndash;96 fL</td>
               </tr>
               <tr>
                 <td>MCH</td>
                 <td>27</td>
-                <td>pg</td>
-                <td>-</td>
+                <td class="unit-cell">pg</td>
+                <td class="range-cell">27&ndash;32 pg</td>
               </tr>
               <tr>
                 <td>MCHC</td>
-                <td>30</td>
-                <td>pg</td>
-                <td>-</td>
+                <td class="low">30</td>
+                <td class="unit-cell">pg</td>
+                <td class="range-cell">32&ndash;36 pg</td>
               </tr>
               <tr>
                 <td>Platelet Count</td>
-                <td>1.30</td>
-                <td>lakhs/cumm</td>
-                <td>-</td>
+                <td class="low">1.30</td>
+                <td class="unit-cell">lakhs/cumm</td>
+                <td class="range-cell">1.5&ndash;4.0 lakhs/cumm</td>
               </tr>
               <tr>
                 <td>ESR</td>
-                <td>30</td>
-                <td>mm/hr</td>
-                <td>-</td>
+                <td class="high">30</td>
+                <td class="unit-cell">mm/hr</td>
+                <td class="range-cell">0&ndash;15 mm/hr<small>Male reference range</small></td>
               </tr>
             </tbody>
           </table>
@@ -836,19 +1008,37 @@
             <h2>Biochemistry</h2>
             <span>Key chemistry markers</span>
           </div>
-          <div class="metric-list">
-            <div class="metric">
-              <strong>Random Blood Sugar</strong>
-              <span>106 mg/dl</span>
-            </div>
-            <div class="metric">
-              <strong>Serum Creatinine</strong>
-              <span>0.6 mg/dl</span>
-            </div>
-            <div class="metric">
-              <strong>Bilirubin Total</strong>
-              <span>0.8 mg/dl</span>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Result</th>
+                  <th>Unit</th>
+                  <th>Normal Range</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Random Blood Sugar</td>
+                  <td>106</td>
+                  <td class="unit-cell">mg/dl</td>
+                  <td class="range-cell">80&ndash;140 mg/dl</td>
+                </tr>
+                <tr>
+                  <td>Serum Creatinine</td>
+                  <td>0.6</td>
+                  <td class="unit-cell">mg/dl</td>
+                  <td class="range-cell">0.6&ndash;1.5 mg/dl<small>Adults</small></td>
+                </tr>
+                <tr>
+                  <td>Bilirubin Total</td>
+                  <td>0.8</td>
+                  <td class="unit-cell">mg/dl</td>
+                  <td class="range-cell">0.5&ndash;1.2 mg/dl</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -857,66 +1047,95 @@
             <h2>Serology</h2>
             <span>Infection screening data</span>
           </div>
-          <div class="serology-panel">
-            <div class="metric">
-              <strong>CRP</strong>
-              <span>11.2 mg/L</span>
-            </div>
-            <div class="widal-box">
-              <h3>Widal Test Values</h3>
-              <div class="widal-grid">
-                <div class="widal-item">
-                  <strong>O Antigen</strong>
-                  <span>1:80</span>
-                </div>
-                <div class="widal-item">
-                  <strong>H Antigen</strong>
-                  <span>1:80</span>
-                </div>
-                <div class="widal-item">
-                  <strong>AH Antigen</strong>
-                  <span>1:20</span>
-                </div>
-                <div class="widal-item">
-                  <strong>BH Antigen</strong>
-                  <span>1:20</span>
-                </div>
-              </div>
-            </div>
-            <div class="metric">
-              <strong>MP Card</strong>
-              <span>Negative</span>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Result</th>
+                  <th>Unit</th>
+                  <th>Normal Range</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CRP</td>
+                  <td class="high">11.2</td>
+                  <td class="unit-cell">mg/L</td>
+                  <td class="range-cell">&lt;6 mg/L<small>Adults</small></td>
+                </tr>
+                <tr>
+                  <td>Widal Test - O Antigen</td>
+                  <td class="high">1:80</td>
+                  <td class="unit-cell">Titer</td>
+                  <td class="range-cell">&lt;1:80 usually non-significant<small>Significant if &ge;1:80 depending on clinical context</small></td>
+                </tr>
+                <tr>
+                  <td>Widal Test - H Antigen</td>
+                  <td>1:80</td>
+                  <td class="unit-cell">Titer</td>
+                  <td class="range-cell">&lt;1:80 to &lt;1:160 usually non-significant<small>Significant threshold varies by antigen and lab protocol</small></td>
+                </tr>
+                <tr>
+                  <td>Widal Test - AH Antigen</td>
+                  <td>1:20</td>
+                  <td class="unit-cell">Titer</td>
+                  <td class="range-cell">&lt;1:80 usually non-significant<small>Significant if &ge;1:80</small></td>
+                </tr>
+                <tr>
+                  <td>Widal Test - BH Antigen</td>
+                  <td>1:20</td>
+                  <td class="unit-cell">Titer</td>
+                  <td class="range-cell">&lt;1:80 usually non-significant<small>Significant if &ge;1:80</small></td>
+                </tr>
+                <tr>
+                  <td>MP Card</td>
+                  <td class="text-result">Negative</td>
+                  <td class="unit-cell">Result</td>
+                  <td class="range-cell">Negative</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
       </div>
 
-      <section class="section-card">
+      <section class="section-card" id="image-gallery">
         <div class="section-title">
           <h2>Image Gallery</h2>
           <span>Responsive report visuals</span>
         </div>
         <div class="gallery">
-          <figure>
-            <img src="images/1.jpeg" alt="Diagnostic report image 1" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
-            <figcaption>Report Image 01</figcaption>
-          </figure>
-          <figure>
-            <img src="images/2.jpeg" alt="Diagnostic report image 2" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
-            <figcaption>Report Image 02</figcaption>
-          </figure>
-          <figure>
-            <img src="images/3.jpeg" alt="Diagnostic report image 3" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
-            <figcaption>Report Image 03</figcaption>
-          </figure>
-          <figure>
-            <img src="images/4.jpeg" alt="Diagnostic report image 4" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
-            <figcaption>Report Image 04</figcaption>
-          </figure>
-          <figure>
-            <img src="images/5.jpeg" alt="Diagnostic report image 5" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
-            <figcaption>Report Image 05</figcaption>
-          </figure>
+          <a class="gallery-link" href="#lightbox-1" aria-label="Open report image 1">
+            <figure>
+              <img src="images/1.jpeg" alt="Diagnostic report image 1" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+              <figcaption>Report Image 01</figcaption>
+            </figure>
+          </a>
+          <a class="gallery-link" href="#lightbox-2" aria-label="Open report image 2">
+            <figure>
+              <img src="images/2.jpeg" alt="Diagnostic report image 2" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+              <figcaption>Report Image 02</figcaption>
+            </figure>
+          </a>
+          <a class="gallery-link" href="#lightbox-3" aria-label="Open report image 3">
+            <figure>
+              <img src="images/3.jpeg" alt="Diagnostic report image 3" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+              <figcaption>Report Image 03</figcaption>
+            </figure>
+          </a>
+          <a class="gallery-link" href="#lightbox-4" aria-label="Open report image 4">
+            <figure>
+              <img src="images/4.jpeg" alt="Diagnostic report image 4" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+              <figcaption>Report Image 04</figcaption>
+            </figure>
+          </a>
+          <a class="gallery-link" href="#lightbox-5" aria-label="Open report image 5">
+            <figure>
+              <img src="images/5.jpeg" alt="Diagnostic report image 5" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/300';">
+              <figcaption>Report Image 05</figcaption>
+            </figure>
+          </a>
         </div>
       </section>
     </section>
@@ -936,5 +1155,50 @@
       </div>
     </footer>
   </main>
+
+  <div class="lightbox" id="lightbox-1">
+    <a class="lightbox-backdrop" href="#image-gallery" aria-label="Close image popup"></a>
+    <div class="lightbox-dialog">
+      <a class="lightbox-close" href="#image-gallery" aria-label="Close image popup">&times;</a>
+      <img class="lightbox-image" src="images/1.jpeg" alt="Diagnostic report image 1 enlarged" onerror="this.onerror=null;this.src='https://via.placeholder.com/900';">
+      <p class="lightbox-caption">Report Image 01</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox-2">
+    <a class="lightbox-backdrop" href="#image-gallery" aria-label="Close image popup"></a>
+    <div class="lightbox-dialog">
+      <a class="lightbox-close" href="#image-gallery" aria-label="Close image popup">&times;</a>
+      <img class="lightbox-image" src="images/2.jpeg" alt="Diagnostic report image 2 enlarged" onerror="this.onerror=null;this.src='https://via.placeholder.com/900';">
+      <p class="lightbox-caption">Report Image 02</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox-3">
+    <a class="lightbox-backdrop" href="#image-gallery" aria-label="Close image popup"></a>
+    <div class="lightbox-dialog">
+      <a class="lightbox-close" href="#image-gallery" aria-label="Close image popup">&times;</a>
+      <img class="lightbox-image" src="images/3.jpeg" alt="Diagnostic report image 3 enlarged" onerror="this.onerror=null;this.src='https://via.placeholder.com/900';">
+      <p class="lightbox-caption">Report Image 03</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox-4">
+    <a class="lightbox-backdrop" href="#image-gallery" aria-label="Close image popup"></a>
+    <div class="lightbox-dialog">
+      <a class="lightbox-close" href="#image-gallery" aria-label="Close image popup">&times;</a>
+      <img class="lightbox-image" src="images/4.jpeg" alt="Diagnostic report image 4 enlarged" onerror="this.onerror=null;this.src='https://via.placeholder.com/900';">
+      <p class="lightbox-caption">Report Image 04</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox-5">
+    <a class="lightbox-backdrop" href="#image-gallery" aria-label="Close image popup"></a>
+    <div class="lightbox-dialog">
+      <a class="lightbox-close" href="#image-gallery" aria-label="Close image popup">&times;</a>
+      <img class="lightbox-image" src="images/5.jpeg" alt="Diagnostic report image 5 enlarged" onerror="this.onerror=null;this.src='https://via.placeholder.com/900';">
+      <p class="lightbox-caption">Report Image 05</p>
+    </div>
+  </div>
 </body>
 </html>
